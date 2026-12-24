@@ -184,10 +184,10 @@ def _checkout_state(extra_text: str = "") -> BrowserPageState:
         url="https://sameday.costco.com/store/costco/storefront",
         title="Costco Same-Day",
         body_text=(
-            "Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\n"
+            "Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\n"
             f"{extra_text}\n"
-            "Checkout\nDeliver to\n1439 Tarrytown Street San Mateo, CA 94402\n"
-            "Standard\n7:46pm-9:04pm\nPay with\n\nEdit\n\nVisa *1418\n"
+            "Checkout\nDeliver to\n123 Example Street Example City, CA 00000\n"
+            "Standard\n7:46pm-9:04pm\nPay with\n\nEdit\n\nVisa *0000\n"
             "Summary\nDelivery Tip\n$0.00\n1 items (loyalty applied)\n$21.99\n"
             "Est. tax\n$1.59\nTotal\n$23.58\nPlace order"
         ),

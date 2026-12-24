@@ -21,7 +21,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
                 BrowserPageState(
                     url="https://sameday.costco.com/store/costco/storefront",
                     title="Costco Delivery or Pickup",
-                    body_text="Sign In / Register\nDelivery · 6:00-7:00pm\n94402\nView cart\n0",
+                    body_text="Sign In / Register\nDelivery · 6:00-7:00pm\n00000\nView cart\n0",
                     buttons=["Sign In / Register"],
                 )
             ]
@@ -33,13 +33,13 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
 
     def test_preflight_accepts_signed_in_sameday_with_account_menu(self) -> None:
         profile = GroceryProfile()
-        profile.preferences.checkout_policy.delivery_address = "1439 Tarrytown Street"
+        profile.preferences.checkout_policy.delivery_address = "123 Example Street"
         browser = FakeBrowserSession(
             [
                 BrowserPageState(
                     url="https://sameday.costco.com/store/costco/storefront",
                     title="Costco Delivery or Pickup",
-                    body_text="Delivery · 6:00-7:00pm\n1439 Tarrytown Street\nAdd $24 more\n12\nDepartments",
+                    body_text="Delivery · 6:00-7:00pm\n123 Example Street\nAdd $24 more\n12\nDepartments",
                     buttons=["Account Menu", "Add $24 more\n\n12"],
                 )
             ]
@@ -47,7 +47,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
         report = CostcoSameDayBrowserAgent(browser, profile).preflight()
         self.assertTrue(report.ok)
         self.assertTrue(report.signed_in)
-        self.assertEqual(report.delivery_address, "1439 Tarrytown Street")
+        self.assertEqual(report.delivery_address, "123 Example Street")
         self.assertEqual(report.cart_count, 12)
 
     def test_product_rule_memory_resolves_exact_household_preference(self) -> None:
@@ -117,7 +117,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
                 BrowserPageState(
                     url="https://sameday.costco.com/store/costco/storefront",
                     title="Costco Delivery or Pickup",
-                    body_text="Delivery · 6:00-7:00pm\n1439 Tarrytown Street\nAdd $24 more\n12\nKirkland Signature, Organic Extra Virgin Olive Oil, 2 L",
+                    body_text="Delivery · 6:00-7:00pm\n123 Example Street\nAdd $24 more\n12\nKirkland Signature, Organic Extra Virgin Olive Oil, 2 L",
                     buttons=["Account Menu", "Add 1 ct Kirkland Signature, Organic Extra Virgin Olive Oil, 2 L"],
                 )
             ]
@@ -134,8 +134,8 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
             url="https://sameday.costco.com/store/checkout_v4",
             title="Costco Same-Day - Checkout",
             body_text=(
-                "Checkout\nDeliver to\n1439 Tarrytown Street San Mateo, CA 94402\n"
-                "Standard\n7:46pm-9:04pm\nPay with\n\nEdit\n\nVisa *1418\n"
+                "Checkout\nDeliver to\n123 Example Street Example City, CA 00000\n"
+                "Standard\n7:46pm-9:04pm\nPay with\n\nEdit\n\nVisa *0000\n"
                 "Summary\nDelivery Tip\n$0.00\n12 items (loyalty applied)\n$125.26\n"
                 "Est. tax\n$1.59\nTotal\noriginal price $126.85, your price $126.85\n$126.85\nPlace order"
             ),
@@ -159,8 +159,8 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
             url="https://sameday.costco.com/store/costco/s?k=strawberries",
             title="Costco Strawberries",
             body_text=(
-                "Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\n"
-                "View cart\n1\nCheckout\nDeliver to\n1439 Tarrytown Street San Mateo, CA 94402\n"
+                "Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\n"
+                "View cart\n1\nCheckout\nDeliver to\n123 Example Street Example City, CA 00000\n"
                 "Summary\nDelivery Tip\n$0.00\n1 items (loyalty applied)\n$13.61\n"
                 "Est. tax\n$0.00\nTotal\n$13.61\nPlace order"
             ),
@@ -177,7 +177,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
         state = BrowserPageState(
             url="https://sameday.costco.com/store/costco/s?k=strawberries",
             title="Costco Strawberries",
-            body_text="Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\nView cart\n1",
+            body_text="Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\nView cart\n1",
             buttons=["Account Menu", "View cart\n\n1"],
             dialogs=["Cart\nKirkland Signature Organic Strawberries, 4 lbs\n$35 Min. to checkout\n$13.61"],
         )
@@ -190,7 +190,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
         state = BrowserPageState(
             url="https://sameday.costco.com/store/costco/s?k=strawberries",
             title="Costco Strawberries",
-            body_text="Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\nView cart\n1",
+            body_text="Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\nView cart\n1",
             buttons=["Account Menu", "View cart\n\n1"],
             dialogs=["Cart\nKirkland Signature Organic Strawberries, 4 lbs (each)\n$13.61\n$35 Min. to checkout"],
         )
@@ -204,7 +204,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
         state = BrowserPageState(
             url="https://sameday.costco.com/store/costco/s?k=olive%20oil",
             title="Costco Olive Oil",
-            body_text="Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\nSaving $1.50\n3",
+            body_text="Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\nSaving $1.50\n3",
             buttons=["Account Menu", "Saving $1.50\n\n3"],
             dialogs=["Cart\nKirkland Signature, Organic Extra Virgin Olive Oil, 2 L\n$19.17"],
         )
@@ -218,7 +218,7 @@ class CostcoSameDayBrowserAgentTest(unittest.TestCase):
         state = BrowserPageState(
             url="https://sameday.costco.com/store/costco/s?k=olive%20oil",
             title="Costco Olive Oil",
-            body_text="Account Menu\nDelivery · 6:00-7:00pm\n1439 Tarrytown Street\nSaving $1.50\n3",
+            body_text="Account Menu\nDelivery · 6:00-7:00pm\n123 Example Street\nSaving $1.50\n3",
             buttons=["Account Menu", "Saving $1.50\n\n3"],
         )
         browser = FakeBrowserSession([state])

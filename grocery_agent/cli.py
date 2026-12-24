@@ -91,8 +91,8 @@ def main() -> None:
         profile.preferences.always_buy = ["milk", "eggs", "bananas"]
         profile.preferences.never_buy = ["shellfish", "yellow onions"]
         profile.preferences.substitution_preferences = {"onions": ["red onions"]}
-        profile.preferences.checkout_policy.delivery_address = "1439 Tarrytown Street"
-        profile.preferences.checkout_policy.delivery_zip = "94402"
+        profile.preferences.checkout_policy.delivery_address = "<DELIVERY_ADDRESS>"
+        profile.preferences.checkout_policy.delivery_zip = "<ZIP_CODE>"
         profile.preferences.checkout_policy.preferred_tip = 0.0
         profile.preferences.product_rules = {
             "strawberries": ProductRule("strawberries", "strawberries fresh", "Kirkland Signature Organic Strawberries, 4 lbs"),
