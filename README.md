@@ -103,7 +103,7 @@ python3 -m grocery_agent.cli remember-rule "olive oil" "olive oil" "Kirkland Sig
 Set checkout defaults:
 
 ```bash
-python3 -m grocery_agent.cli set-policy --address "1439 Tarrytown Street" --zip 94402 --tip 0 --max-total 250
+python3 -m grocery_agent.cli set-policy --address "<DELIVERY_ADDRESS>" --zip "<ZIP_CODE>" --tip 0 --max-total 250
 ```
 
 Before live browser work, check the active Chrome tab:
